@@ -105,17 +105,34 @@ C.modules.forEach((m, i) =>
 );
 
 const tagged = `<response>\n\n${o}**Which module would you like me to expand next?**\n\n</response>\n`;
+
+// GitHub writes < > & twice escaped into a line formula, refuses \operatorname, and shows a math block inside <details> as code.
+const inline = f => {
+  const t = f
+    .replace(
+      /\\begin\{smallmatrix\}(.*?)&(.*?)\\\\(.*?)&(.*?)\\end\{smallmatrix\}/g,
+      (_, a, b, c, d) => `{${a.trim()} \\atop ${c.trim()}}\\ {${b.trim()} \\atop ${d.trim()}}`,
+    )
+    .replace(/ ?< ?/g, ' \\lt ')
+    .replace(/ ?> ?/g, ' \\gt ');
+  if (/[<>&`]/.test(t)) throw new Error('GitHub may not display ' + f);
+  return '$`' + t + '`$';
+};
 const forGitHub = o
   .replace(/^<\/?(?:module|track|lesson|step_\d+)(?: [^>]*)?>\n\n/gm, '')
   .replace(/^<aside>\n([\s\S]*?)\n<\/aside>$/gm, (_, t) => t.trim().replace(/^/gm, '> ').replace(/^> $/gm, '>'))
   .replace(/(?:\n---\n)+\s*$/, '')
+  .replace(/\\operatorname\{([^}]*)\}/g, '\\mathop{\\mathrm{$1}}')
+  .replace(/<details>[\s\S]*?<\/details>/g, d =>
+    d.replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => `$\\displaystyle ${f.trim()}$`),
+  )
   .split(/(```[\s\S]*?```|`[^`\n]*`)/)
   .map((t, i) =>
     i % 2 // code stays as it is
       ? t
       : t
           .replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => '```math\n' + f.trim() + '\n```')
-          .replace(/\$([^$\n]+)\$/g, (_, f) => '$`' + f + '`$'),
+          .replace(/\$([^$\n]+)\$/g, (_, f) => inline(f)),
   )
   .join('');
 

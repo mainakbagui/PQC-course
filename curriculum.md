@@ -765,7 +765,7 @@ Mosca's inequality expresses the risk. Let $`x`$ be the years the data must stay
 x + y > z.
 ```
 
-Here $`x = 12`$. With $`y = 3`$, the firm is exposed if $`z < 15`$. In a survey of 26 experts published in 2026, the average estimates for such a machine within 10 years ranged from 28% to 49% ([Global Risk Institute](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)). These figures are opinions, not measurements.
+Here $`x = 12`$. With $`y = 3`$, the firm is exposed if $`z \lt 15`$. In a survey of 26 experts published in 2026, the average estimates for such a machine within 10 years ranged from 28% to 49% ([Global Risk Institute](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/)). These figures are opinions, not measurements.
 
 > *Hands-on lab on the course page:* try your own numbers for x, y and z.
 
@@ -833,7 +833,7 @@ The certificate becomes a risk once a quantum computer *exists*. An active attac
 
 - [ ] TLS hides content between endpoints but still reveals addresses, timing and sizes.
 - [ ] A recorded key exchange can be broken later, and forward secrecy does not prevent it.
-- [ ] Data are exposed when $`x + y > z`$, so secrecy lifetime sets the deadline.
+- [ ] Data are exposed when $`x + y \gt z`$, so secrecy lifetime sets the deadline.
 - [ ] X25519MLKEM768 keeps a session confidential if either of its components remains secure.
 
 ---
@@ -1129,7 +1129,7 @@ This case differs from *harvest now, decrypt later*. No data are being recorded.
 
 > *Diagram:* The period of aˣ mod N reveals the factors of N.
 
-Choose $`a`$ coprime to $`N`$ and let $`r`$ be its *order*, the least $`r>0`$ with $`a^r \equiv 1 \pmod N`$. If $`r`$ is even,
+Choose $`a`$ coprime to $`N`$ and let $`r`$ be its *order*, the least $`r \gt 0`$ with $`a^r \equiv 1 \pmod N`$. If $`r`$ is even,
 
 ```math
 (a^{r/2}-1)(a^{r/2}+1) \equiv 0 \pmod N.
@@ -1150,7 +1150,7 @@ With $`p`$ and $`q`$ known, $`d = 17^{-1} \bmod 780 = 413`$. The adversary now h
 \frac{1}{\sqrt{Q}}\sum_{x=0}^{Q-1} |x\rangle\,|a^x \bmod N\rangle
 ```
 
-with $`Q`$ a power of two and $`N^2 \le Q < 2N^2`$. A quantum Fourier transform on the first register makes measurement outcomes near multiples of $`Q/r`$ likely. Continued fractions then recover $`r`$ after a few runs.
+with $`Q`$ a power of two and $`N^2 \le Q \lt 2N^2`$. A quantum Fourier transform on the first register makes measurement outcomes near multiples of $`Q/r`$ likely. Continued fractions then recover $`r`$ after a few runs.
 
 **Cost estimates for RSA-2048.** In 2019 Gidney and Ekerå estimated 20 million physical qubits and 8 hours. In 2025 Gidney reduced this to fewer than one million qubits and less than a week ([arXiv:2505.15917](https://arxiv.org/abs/2505.15917)). The reduction to period finding dates from 1994. Better arithmetic circuits and error correction account for the fall in the estimates since then.
 
@@ -1228,9 +1228,7 @@ The vendor proposes an economical alternative: "We will replace RSA-2048 with RS
 
 *RSA, classical.* The number field sieve runs in sub-exponential time,
 
-```math
-\exp\!\Big( \big((64/9)^{1/3}+o(1)\big)(\ln N)^{1/3}(\ln\ln N)^{2/3}\Big),
-```
+$`\displaystyle \exp\!\Big( \big((64/9)^{1/3}+o(1)\big)(\ln N)^{1/3}(\ln\ln N)^{2/3}\Big),`$
 
 so doubling the length raises security from roughly 112 bits to roughly 150 bits, not to 224.
 
@@ -1392,7 +1390,7 @@ For $`m\ge 2`$ a lattice has infinitely many bases, related by integer matrices 
 
 Two standard problems, with approximation factor $`\gamma \ge 1`$:
 
-- **GapSVP$`_\gamma`$:** decide whether $`\lambda_1(\mathcal L) \le 1`$ or $`\lambda_1(\mathcal L) > \gamma`$.
+- **GapSVP$`_\gamma`$:** decide whether $`\lambda_1(\mathcal L) \le 1`$ or $`\lambda_1(\mathcal L) \gt \gamma`$.
 - **SIVP$`_\gamma`$:** find $`m`$ linearly independent lattice vectors, each of length at most $`\gamma\,\lambda_m(\mathcal L)`$. Here $`\lambda_m(\mathcal L)`$ is the least radius of a ball that contains $`m`$ linearly independent lattice vectors.
 
 #### 8.2 The LWE problem
@@ -1453,7 +1451,7 @@ u = \sum_{i\in S} a_i, \qquad v = \sum_{i\in S} b_i + \mu \lfloor q/2 \rfloor .
 
 - **Decrypt:** compute $`w = v - \langle u, s\rangle \bmod q`$. Output 0 if $`w`$ is nearer to $`0`$ than to $`q/2`$ modulo $`q`$, and 1 otherwise.
 
-**Proposition (correctness).** Decryption is correct whenever $`\big|\sum_{i\in S} e_i\big| < \lfloor q/4 \rfloor`$.
+**Proposition (correctness).** Decryption is correct whenever $`\big|\sum_{i\in S} e_i\big| \lt \lfloor q/4 \rfloor`$.
 
 **Proof.** Substitute $`b_i = \langle a_i,s\rangle + e_i`$. Then
 
@@ -1475,7 +1473,7 @@ The value 51 equals $`48 + 3`$, where $`3 = 1+0+2`$ is the accumulated error. It
 
 #### 8.5 Why believe that LWE is hard?
 
-**Theorem (Regev, 2005; informal).** Let the error be Gaussian with parameter $`\alpha q > 2\sqrt n`$, with $`q`$ polynomial in $`n`$. An efficient algorithm for LWE on *random* instances yields an efficient *quantum* algorithm for GapSVP$`_\gamma`$ and SIVP$`_\gamma`$ on *every* $`n`$-dimensional lattice, with $`\gamma = \tilde O(n/\alpha)`$.
+**Theorem (Regev, 2005; informal).** Let the error be Gaussian with parameter $`\alpha q \gt 2\sqrt n`$, with $`q`$ polynomial in $`n`$. An efficient algorithm for LWE on *random* instances yields an efficient *quantum* algorithm for GapSVP$`_\gamma`$ and SIVP$`_\gamma`$ on *every* $`n`$-dimensional lattice, with $`\gamma = \tilde O(n/\alpha)`$.
 
 This is a *worst-case to average-case* reduction. If either lattice problem, at that factor, resists quantum algorithms on even one family of lattices, then LWE resists them on random instances. No comparable theorem is known for factoring. Peikert (2009) gave a classical reduction from GapSVP for large moduli, and Brakerski, Langlois, Peikert, Regev and Stehlé (2013) gave one for polynomial moduli with a loss in dimension.
 
@@ -1839,7 +1837,7 @@ The last line shows only that this one-line attack stops working. It proves noth
 | Discrete Gaussian $`D_\sigma`$ | $`\mathbb Z`$ | about $`\sigma^2`$ | FHE errors, FN-DSA signing |
 | Uniform on $`\{-B,\dots,B\}`$ | $`2B+1`$ values | $`B(B+1)/3`$ | ML-DSA masking vector |
 
-**Lemma 1 (centered binomial).** Let $`a_1,\dots,a_\eta, b_1,\dots,b_\eta`$ be independent uniform bits and $`X = \sum_i a_i - \sum_i b_i`$. Then $`\Pr[X = k] = \binom{2\eta}{\eta+k}/4^{\eta}`$ and $`\operatorname{Var} X = \eta/2`$.
+**Lemma 1 (centered binomial).** Let $`a_1,\dots,a_\eta, b_1,\dots,b_\eta`$ be independent uniform bits and $`X = \sum_i a_i - \sum_i b_i`$. Then $`\Pr[X = k] = \binom{2\eta}{\eta+k}/4^{\eta}`$ and $`\mathop{\mathrm{Var}} X = \eta/2`$.
 
 *Proof.* $`X + \eta = \sum_i a_i + \sum_i (1-b_i)`$ is a sum of $`2\eta`$ independent uniform bits, so it is binomial with parameters $`2\eta`$ and $`1/2`$. Hence $`\Pr[X = k] = \Pr[\mathrm{Bin}(2\eta, \tfrac12) = \eta + k]`$, and the variance is $`2\eta \cdot \tfrac14`$. $`\square`$
 
@@ -1965,11 +1963,11 @@ The smudging argument is information-theoretic. Lemma 3 bounds every distinguish
 
 #### 8.7 A different route: rejection sampling
 
-ML-DSA faces the same problem in signatures. It releases $`z = y + cs_1`$, where $`\|cs_1\|_\infty \le \beta`$. Flooding would make $`y`$, and the signature, very large. Instead, ML-DSA draws $`y`$ uniformly from $`\{-\gamma_1+1, \dots, \gamma_1\}^{n}`$ and restarts unless $`\|z\|_\infty < \gamma_1 - \beta`$, among other checks.
+ML-DSA faces the same problem in signatures. It releases $`z = y + cs_1`$, where $`\|cs_1\|_\infty \le \beta`$. Flooding would make $`y`$, and the signature, very large. Instead, ML-DSA draws $`y`$ uniformly from $`\{-\gamma_1+1, \dots, \gamma_1\}^{n}`$ and restarts unless $`\|z\|_\infty \lt \gamma_1 - \beta`$, among other checks.
 
-**Lemma 6.** Conditioned on passing this check, $`z`$ is uniform on $`\{\|z\|_\infty < \gamma_1 - \beta\}`$, whatever $`cs_1`$ is.
+**Lemma 6.** Conditioned on passing this check, $`z`$ is uniform on $`\{\|z\|_\infty \lt \gamma_1 - \beta\}`$, whatever $`cs_1`$ is.
 
-*Proof.* For each $`z_0`$ in that box, $`y = z_0 - cs_1`$ is the only preimage, and $`\|y\|_\infty \le \gamma_1 - \beta - 1 + \beta < \gamma_1`$, so it lies in the range of $`y`$. Each accepted value therefore has probability $`(2\gamma_1)^{-n}`$. $`\square`$
+*Proof.* For each $`z_0`$ in that box, $`y = z_0 - cs_1`$ is the only preimage, and $`\|y\|_\infty \le \gamma_1 - \beta - 1 + \beta \lt \gamma_1`$, so it lies in the range of $`y`$. Each accepted value therefore has probability $`(2\gamma_1)^{-n}`$. $`\square`$
 
 The independence is exact, at the price of a few restarts on average: 4.25 for ML-DSA-44 according to FIPS 204. Module 12 returns to this.
 
@@ -2006,13 +2004,11 @@ A vendor offers a cheaper fix: "We add uniform noise from $`\{-R,\dots,R\}`$ wit
 
 <details><summary><strong>[Click to reveal answer]</strong></summary>
 
-**One release.** Lemma 4 gives $`\Delta = |\varepsilon|/(2R+1) \le B/(8B+1) < 1/8`$ per coefficient. A distance of $`1/8`$ is not small, and the union bound over $`kN`$ coefficients exceeds $`1`$ after a handful of releases. The proposal has no proof.
+**One release.** Lemma 4 gives $`\Delta = |\varepsilon|/(2R+1) \le B/(8B+1) \lt 1/8`$ per coefficient. A distance of $`1/8`$ is not small, and the union bound over $`kN`$ coefficients exceeds $`1`$ after a handful of releases. The proposal has no proof.
 
 **The attack.** The broker requests the same analysis $`k`$ times. Coefficient by coefficient, the released values are $`m + \varepsilon + U_j`$ with fresh $`U_j`$. The largest observed value equals $`m + \varepsilon + R`$ as soon as one $`U_j`$ hits the edge $`R`$, which happens with probability $`1 - (1 - \tfrac{1}{2R+1})^k`$. After
 
-```math
-k \approx (2R+1)\ln(100N) \approx 2^{23} \times 15.0 \approx 1.3 \times 10^{8}
-```
+$`\displaystyle k \approx (2R+1)\ln(100N) \approx 2^{23} \times 15.0 \approx 1.3 \times 10^{8}`$
 
 requests, every one of the $`N = 2^{15}`$ coefficients has reached its edge with probability about 99%. Then $`\max - R = m + \varepsilon`$ exactly, and Step 6 recovers $`s`$. At 1,000 requests per second this takes about 35 hours. The minimum gives a free consistency check, since $`\min + R`$ must agree.
 
@@ -2240,7 +2236,7 @@ written as $`\mathrm{len}_2 = 3`$ more base-16 digits. Let $`\hat b`$ denote $`b
 
 **Lemma 2 (checksum).** If $`b' \ne b`$, then some digit of $`\hat b'`$ is smaller than the corresponding digit of $`\hat b`$.
 
-*Proof.* If some message digit satisfies $`b'_j < b_j`$, we are done. Otherwise $`b'_j \ge b_j`$ for all $`j`$, with at least one strict inequality since $`b' \ne b`$. Then $`C(b') < C(b)`$. Both numbers are written with the same number of base-$`w`$ digits, and if every digit of $`C(b')`$ were at least the corresponding digit of $`C(b)`$, we would have $`C(b') \ge C(b)`$. So some checksum digit is smaller. $`\square`$
+*Proof.* If some message digit satisfies $`b'_j \lt b_j`$, we are done. Otherwise $`b'_j \ge b_j`$ for all $`j`$, with at least one strict inequality since $`b' \ne b`$. Then $`C(b') \lt C(b)`$. Both numbers are written with the same number of base-$`w`$ digits, and if every digit of $`C(b')`$ were at least the corresponding digit of $`C(b)`$, we would have $`C(b') \ge C(b)`$. So some checksum digit is smaller. $`\square`$
 
 Consequently one signature allows no forgery by hashing forward, which is the heart of the EUF-1-CMA proof. The XMSS variant, W-OTS$`^+`$, also masks every chain step with public bitmasks, so that its proof needs only second-preimage resistance and a pseudorandom function (Hülsing, 2013).
 
@@ -2633,9 +2629,7 @@ The contractor patches the system: "Every transmission now begins with a fresh 3
 
 **The patch fails.** The two plaintexts are $`m`$ and $`m + \delta`$, where $`\delta`$ is the difference of the two counters, placed in the known counter field. The adversary reads both counters, so it knows $`\delta`$, and computes
 
-```math
-c + c' + \delta G' = (mG' + e) + ((m + \delta)G' + e') + \delta G' = e + e'.
-```
+$`\displaystyle c + c' + \delta G' = (mG' + e) + ((m + \delta)G' + e') + \delta G' = e + e'.`$
 
 This is the same situation as before, so the same 2.6 eliminations on average recover $`m`$. Berson already described this related-message version in 1997. The patch also leaves the scheme malleable and not IND-CPA.
 
@@ -2810,7 +2804,7 @@ Let $`O = \mathcal T^{-1}(\{0\}^{\mathsf v} \times \mathbb F_q^{\mathsf m})`$, t
 
 The private key is therefore, in effect, a common isotropic subspace of $`\mathsf m`$ quadratic forms. UOV's security rests on the conjecture that finding it is hard, which is not known to follow from MQ.
 
-**A toy key.** The lab uses UOV over $`\mathbb F_7`$ with $`\mathsf v = 4`$ and $`\mathsf m = 2`$, so $`n = 6`$. For the target $`t = (3, 5)`$ and vinegar values $`(1, 2, 3, 4)`$, the central equations become $`c + Lo = t`$ with constants $`c = (2, 3)`$ and matrix $`L = \left(\begin{smallmatrix} 0 & 3 \\ 1 & 0 \end{smallmatrix}\right)`$. The solution is $`o = (2, 5)`$, and indeed $`Lo = (15, 2) \equiv (1, 2)`$ and $`c + Lo = (3, 5)`$. Applying $`\mathcal T^{-1}`$ to $`(1, 2, 3, 4, 2, 5)`$ gives the signature $`x = (3, 2, 0, 6, 6, 0)`$, and $`\mathcal P(x) = (3, 5)`$. For this key, 85.7% of the $`7^4`$ vinegar choices give an invertible system, close to the share $`(1 - 7^{-1})(1 - 7^{-2}) \approx 84.0\%`$ for random $`2 \times 2`$ matrices.
+**A toy key.** The lab uses UOV over $`\mathbb F_7`$ with $`\mathsf v = 4`$ and $`\mathsf m = 2`$, so $`n = 6`$. For the target $`t = (3, 5)`$ and vinegar values $`(1, 2, 3, 4)`$, the central equations become $`c + Lo = t`$ with constants $`c = (2, 3)`$ and matrix $`L = \left({0 \atop 1}\ {3 \atop 0}\right)`$. The solution is $`o = (2, 5)`$, and indeed $`Lo = (15, 2) \equiv (1, 2)`$ and $`c + Lo = (3, 5)`$. Applying $`\mathcal T^{-1}`$ to $`(1, 2, 3, 4, 2, 5)`$ gives the signature $`x = (3, 2, 0, 6, 6, 0)`$, and $`\mathcal P(x) = (3, 5)`$. For this key, 85.7% of the $`7^4`$ vinegar choices give an invertible system, close to the share $`(1 - 7^{-1})(1 - 7^{-2}) \approx 84.0\%`$ for random $`2 \times 2`$ matrices.
 
 > *Hands-on lab on the course page:* sign with oil and vinegar.
 
@@ -2820,7 +2814,7 @@ Patarin's original scheme (1997) used equally many oil and vinegar variables. Ki
 
 **Proposition 3 (Kipnis and Shamir).** Let $`\mathsf v = \mathsf m`$, work in odd characteristic, and let $`F_i`$ be the symmetric matrix of $`f_i`$. If $`F_i`$ is invertible, then $`F_i^{-1} F_j`$ maps the oil coordinate space into itself, and so $`P_i^{-1}P_j`$ maps $`O`$ into itself.
 
-*Proof.* In the order (vinegar, oil), $`F_k = \left(\begin{smallmatrix} A_k & B_k \\ B_k^{\mathsf T} & 0 \end{smallmatrix}\right)`$ with square blocks, since there are no oil-times-oil terms. If $`F_i`$ is invertible, so is $`B_i`$, and one checks that
+*Proof.* In the order (vinegar, oil), $`F_k = \left({A_k \atop B_k^{\mathsf T}}\ {B_k \atop 0}\right)`$ with square blocks, since there are no oil-times-oil terms. If $`F_i`$ is invertible, so is $`B_i`$, and one checks that
 
 ```math
 F_i^{-1} = \begin{pmatrix} 0 & B_i^{-\mathsf T} \\ B_i^{-1} & -B_i^{-1}A_iB_i^{-\mathsf T} \end{pmatrix}, \qquad F_i^{-1}F_j = \begin{pmatrix} B_i^{-\mathsf T}B_j^{\mathsf T} & 0 \\ \ast & B_i^{-1}B_j \end{pmatrix}.
@@ -2828,7 +2822,7 @@ F_i^{-1} = \begin{pmatrix} 0 & B_i^{-\mathsf T} \\ B_i^{-1} & -B_i^{-1}A_iB_i^{-
 
 The zero block in the upper right shows that vectors $`(0, o)`$ are mapped to vectors $`(0, B_i^{-1}B_jo)`$. The public matrices are $`P_k = T^{\mathsf T}F_kT`$, so $`P_i^{-1}P_j = T^{-1}(F_i^{-1}F_j)T`$, which maps $`O = T^{-1}(\{0\} \times \mathbb F_q^{\mathsf m})`$ into itself. $`\square`$
 
-A common invariant subspace of several linear maps is found in polynomial time from their characteristic polynomials, which recovers $`O`$. In characteristic 2 one uses the matrices of the polar forms, and the same idea applies. When $`\mathsf v > \mathsf m`$, the invariance holds only for a small fraction of combinations, and the attack of Kipnis, Patarin and Goubin (1999) costs about $`q^{\mathsf v - \mathsf m}`$ times a polynomial factor. Modern UOV parameters take $`\mathsf v`$ at least about 1.5 times $`\mathsf m`$.
+A common invariant subspace of several linear maps is found in polynomial time from their characteristic polynomials, which recovers $`O`$. In characteristic 2 one uses the matrices of the polar forms, and the same idea applies. When $`\mathsf v \gt \mathsf m`$, the invariance holds only for a small fraction of combinations, and the attack of Kipnis, Patarin and Goubin (1999) costs about $`q^{\mathsf v - \mathsf m}`$ times a polynomial factor. Modern UOV parameters take $`\mathsf v`$ at least about 1.5 times $`\mathsf m`$.
 
 #### 8.5 What Rainbow added, and why it hurt
 
@@ -2876,7 +2870,7 @@ To shrink passes further, a vendor proposes a scheme with equally many oil and v
 
 **The proposal is broken in polynomial time.** With $`\mathsf v = \mathsf m`$, Proposition 3 says that $`P_i^{-1}P_j`$ maps the oil subspace $`O`$ into itself for every pair with $`P_i`$ invertible. The attacker computes a few such products from the public key, finds their common invariant subspace of dimension 32 by factoring characteristic polynomials and intersecting eigenspaces, and obtains $`O`$. By Proposition 2, knowing $`O`$ is as good as knowing the private key. This is Kipnis and Shamir's 1998 attack, and it runs in seconds.
 
-**Restoring the margin.** With $`\mathsf v > \mathsf m`$, the best invariant-subspace attack costs about $`q^{\mathsf v - \mathsf m}`$. Over $`\mathbb F_{16}`$, $`\mathsf v - \mathsf m \ge 32`$ already gives $`2^{128}`$ for this attack alone, and other attacks then decide the parameters. The round-3 set uov-Is uses $`n = 160`$ variables and $`\mathsf m = 64`$ equations, so $`\mathsf v = 96`$. Its signature is $`160 \times 4`$ bits $`= 80`$ bytes, plus a 16-byte salt, 96 bytes in all, three times the vendor's figure. The extra length is the price of the trapdoor's security.
+**Restoring the margin.** With $`\mathsf v \gt \mathsf m`$, the best invariant-subspace attack costs about $`q^{\mathsf v - \mathsf m}`$. Over $`\mathbb F_{16}`$, $`\mathsf v - \mathsf m \ge 32`$ already gives $`2^{128}`$ for this attack alone, and other attacks then decide the parameters. The round-3 set uov-Is uses $`n = 160`$ variables and $`\mathsf m = 64`$ equations, so $`\mathsf v = 96`$. Its signature is $`160 \times 4`$ bits $`= 80`$ bytes, plus a 16-byte salt, 96 bytes in all, three times the vendor's figure. The extra length is the price of the trapdoor's security.
 
 </details>
 
