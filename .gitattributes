@@ -1,0 +1,6 @@
+# The page and the build scripts read text files with LF line ends, also on Windows
+* text=auto eol=lf
+*.woff2 binary
+docs/vendor/** linguist-vendored
+curriculum.md linguist-generated
+docs/course.json linguist-generated

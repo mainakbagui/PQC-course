@@ -1,0 +1,890 @@
+{
+ "stages": [
+  {
+   "title": "Foundations",
+   "modules": [
+    1,
+    2,
+    3
+   ],
+   "gain": "Promises, primitives and the public-key ideas that quantum computers threaten."
+  },
+  {
+   "title": "Systems in the field",
+   "modules": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "gain": "Where cryptography is deployed, from web connections to power grids."
+  },
+  {
+   "title": "New adversaries",
+   "modules": [
+    9,
+    10
+   ],
+   "gain": "AI systems as targets and tools, and quantum computers as a threat with a cost."
+  },
+  {
+   "title": "Post-quantum depth",
+   "modules": [
+    11,
+    12,
+    13
+   ],
+   "gain": "The mathematics, the standards and the migration."
+  }
+ ],
+ "title": "Post-Quantum Cryptography & AI-Era Cybersecurity: From Fundamentals to Research Depth",
+ "updated": "29 December 2026",
+ "modules": [
+  {
+   "title": "Cryptography in Daily & AI Life",
+   "goal": "Separate the promises a system makes from the mathematics that keeps them.",
+   "lessons": [
+    {
+     "title": "Four promises in one payment",
+     "objective": "Distinguish confidentiality, integrity, authenticity and non-repudiation, and show that encryption alone supplies only the first.",
+     "file": "lessons/m01-l01.md"
+    },
+    {
+     "title": "Who can read an AI agent's traffic",
+     "objective": "Map what each network observer learns from a TLS 1.3 connection, today and after the recording is decrypted by a quantum computer.",
+     "file": "lessons/m01-l02.md"
+    },
+    {
+     "title": "Three adversaries, one claims assistant",
+     "objective": "Specify classical, AI-automated and quantum adversaries by capability, access and time horizon, and match each to a defense.",
+     "file": "lessons/m01-l03.md"
+    },
+    {
+     "title": "The hard problems under every lock",
+     "objective": "Explain which computational assumptions modern systems rest on, and why period finding removes some of them but not others.",
+     "file": "lessons/m01-l04.md"
+    }
+   ]
+  },
+  {
+   "title": "Symmetric Ciphers, Hashes & Integrity",
+   "goal": "Build secure channels and integrity checks from shared secrets.",
+   "lessons": [
+    {
+     "title": "Entropy: where keys really come from",
+     "objective": "Compute min-entropy for a key source and diagnose a generator whose output is long but predictable."
+    },
+    {
+     "title": "Block cipher modes: AES-GCM and ChaCha20-Poly1305",
+     "objective": "Trace an authenticated encryption call and demonstrate the damage caused by a single repeated nonce."
+    },
+    {
+     "title": "What a hash function can prove",
+     "objective": "Relate preimage, second-preimage and collision resistance to the birthday bound and to concrete uses of SHA-2 and SHA-3."
+    },
+    {
+     "title": "Message authentication codes and forged tags",
+     "objective": "Construct HMAC and polynomial MACs, bound the forgery probability and explain length-extension attacks."
+    },
+    {
+     "title": "Hash commitments: sealing a value before revealing it",
+     "objective": "Prove hiding and binding for a salted hash commitment and state the assumption each property uses."
+    },
+    {
+     "title": "Grover against symmetric keys",
+     "objective": "Derive the quadratic speedup for key search and justify the choice of AES-256 under realistic depth limits."
+    }
+   ]
+  },
+  {
+   "title": "Public-Key Cryptography Foundations",
+   "goal": "Obtain shared secrets and signatures without a prior shared key.",
+   "lessons": [
+    {
+     "title": "Trapdoor functions: easy one way, secret the other",
+     "objective": "Define one-way and trapdoor permutations formally and separate the existence question from the engineering use."
+    },
+    {
+     "title": "The discrete logarithm problem",
+     "objective": "Solve small instances with baby-step giant-step and index calculus, and compare the two cost curves."
+    },
+    {
+     "title": "Diffie-Hellman: agreeing in public",
+     "objective": "Derive a shared secret from public values and distinguish the DLP, CDH and DDH assumptions."
+    },
+    {
+     "title": "Elliptic curves: a group worth attacking slowly",
+     "objective": "Carry out point addition over a small field and explain why generic attacks set the 256-bit key size."
+    },
+    {
+     "title": "RSA mechanics and its padding failures",
+     "objective": "Implement textbook RSA, break it without padding, and state what OAEP and PSS add."
+    }
+   ]
+  },
+  {
+   "title": "Secure Web Connections & PKI",
+   "goal": "Follow trust from a root certificate to a protected byte on the wire.",
+   "lessons": [
+    {
+     "title": "The TLS 1.3 handshake, message by message",
+     "objective": "Reconstruct the one-round-trip handshake and its HKDF key schedule from the transcript."
+    },
+    {
+     "title": "Reading an X.509 certificate chain",
+     "objective": "Validate a chain by hand, covering signatures, names, validity dates, key usage and basic constraints."
+    },
+    {
+     "title": "Certificate authorities and how they fail",
+     "objective": "Analyze domain validation, mis-issuance and revocation, and explain why certificate lifetimes are shrinking."
+    },
+    {
+     "title": "Hybrid key exchange with X25519MLKEM768",
+     "objective": "Calculate the key shares and combined secret of RFC 10024 and argue why one unbroken component suffices."
+    },
+    {
+     "title": "Certificate Transparency and Merkle proofs",
+     "objective": "Verify inclusion and consistency proofs in a public log and state what a log can and cannot prevent."
+    },
+    {
+     "title": "Zero-trust transport between services",
+     "objective": "Design mutual TLS with workload identities and place a policy decision at every service boundary."
+    },
+    {
+     "title": "What the HTTPS padlock does and does not promise",
+     "objective": "Classify attacks into those HTTPS stops, those it only hinders and those it never addresses."
+    }
+   ]
+  },
+  {
+   "title": "Authentication, Identity & Sessions",
+   "goal": "Prove who is acting, and keep that proof from being stolen or replayed.",
+   "lessons": [
+    {
+     "title": "OAuth 2.1: delegating access without sharing passwords",
+     "objective": "Trace the authorization code flow with PKCE, as the OAuth 2.1 Internet-Draft requires it, and identify which step defeats code interception."
+    },
+    {
+     "title": "OpenID Connect: from access to identity",
+     "objective": "Validate an ID token's signature, issuer, audience and nonce, and explain the failure if each check is skipped."
+    },
+    {
+     "title": "Passkeys and WebAuthn ceremonies",
+     "objective": "Follow registration and login challenges and show why origin binding defeats a phishing proxy."
+    },
+    {
+     "title": "FIDO2 hardware keys and attestation",
+     "objective": "Evaluate what a tamper-resistant authenticator proves, and the privacy cost of attesting to it."
+    },
+    {
+     "title": "Post-quantum authentication tokens",
+     "objective": "Estimate the size and latency cost of signing tokens with ML-DSA and plan a dual-algorithm transition."
+    }
+   ]
+  },
+  {
+   "title": "Software, Supply Chain & Memory Safety",
+   "goal": "Establish that running code is the code its authors meant to ship.",
+   "lessons": [
+    {
+     "title": "Code signing and the update channel",
+     "objective": "Design a signing hierarchy with offline roots, key rotation and rollback protection."
+    },
+    {
+     "title": "SLSA: provenance for a build",
+     "objective": "Map a build pipeline to SLSA build levels and list the attacks that each level excludes."
+    },
+    {
+     "title": "Software bills of materials that answer questions",
+     "objective": "Generate an SBOM and use it to determine exposure to a newly disclosed library flaw."
+    },
+    {
+     "title": "Differential fuzzing of cryptographic libraries",
+     "objective": "Build a harness that compares two implementations and triage a disagreement between them."
+    },
+    {
+     "title": "Reproducible builds and independent verification",
+     "objective": "Remove sources of non-determinism from a build and compare independently produced digests."
+    },
+    {
+     "title": "Cryptographic agility without downgrade attacks",
+     "objective": "Design algorithm negotiation that permits replacement yet gives an attacker no weaker option."
+    }
+   ]
+  },
+  {
+   "title": "Financial, Blockchain & Ledger Security",
+   "goal": "Protect value where signatures are the only proof of ownership.",
+   "lessons": [
+    {
+     "title": "Signatures inside consensus protocols",
+     "objective": "Explain how proof-of-stake votes use aggregate signatures and what a forged quorum would allow."
+    },
+    {
+     "title": "Why ECDSA ledgers are exposed to quantum attack",
+     "objective": "Classify addresses by public-key exposure and separate at-rest attacks from attacks during confirmation."
+    },
+    {
+     "title": "Quantum-resistant transaction schemes",
+     "objective": "Compare hash-based and lattice signatures by block-space cost, verification time and migration path."
+    },
+    {
+     "title": "Wallet keys, seeds and nonce failures",
+     "objective": "Recover an ECDSA key from a repeated nonce in a toy group and specify deterministic nonce generation."
+    },
+    {
+     "title": "Integrity of a distributed ledger",
+     "objective": "Relate hash chaining, Merkle roots and finality, and state exactly what immutability means."
+    }
+   ]
+  },
+  {
+   "title": "Critical Infrastructure & Cyber-Physical Recovery",
+   "goal": "Keep physical processes safe when their digital controls are attacked.",
+   "lessons": [
+    {
+     "title": "ICS and SCADA: when a packet moves a valve",
+     "objective": "Model a control network in zones and conduits and locate commands that lack authentication."
+    },
+    {
+     "title": "GNSS and timing: attacks on the clock",
+     "objective": "Explain how spoofed time disrupts certificates and grid control, and design holdover and cross-checks."
+    },
+    {
+     "title": "Authenticating commands on the power grid",
+     "objective": "Select authentication for substation messages under millisecond deadlines and constrained devices."
+    },
+    {
+     "title": "Water treatment: detecting unsafe set-points",
+     "objective": "Combine authenticated commands with physical safety limits that hold even if the keys are stolen."
+    },
+    {
+     "title": "Transport networks and signaling trust",
+     "objective": "Trace a movement authority through a rail or road signaling system and define its fail-safe state."
+    },
+    {
+     "title": "Incident recovery when keys are suspect",
+     "objective": "Sequence containment, trust re-establishment and key ceremony so that recovery does not rely on compromised roots."
+    },
+    {
+     "title": "Resilience engineering over 30-year lifetimes",
+     "objective": "Plan algorithm replacement for field devices that outlive the cryptography they shipped with."
+    }
+   ]
+  },
+  {
+   "title": "AI Security & Autonomous Trust Boundaries",
+   "goal": "Constrain systems that take instructions and data through the same channel.",
+   "lessons": [
+    {
+     "title": "Prompt injection and the confused deputy",
+     "objective": "Model indirect injection as a confused-deputy problem and design privilege separation that contains it."
+    },
+    {
+     "title": "RAG poisoning: corrupting what a model retrieves",
+     "objective": "Measure how a few planted passages change answers, and add provenance and retrieval controls."
+    },
+    {
+     "title": "Cryptographic provenance for AI agents",
+     "objective": "Bind an agent's identity, delegated authority and actions with signed, scoped, expiring credentials."
+    },
+    {
+     "title": "Verifiable inference",
+     "objective": "Compare zero-knowledge proofs, trusted hardware and re-execution as evidence that a stated model produced an output."
+    },
+    {
+     "title": "Model extraction through an API",
+     "objective": "Estimate what query access reveals about a model and evaluate rate limits, output limits and watermarking."
+    },
+    {
+     "title": "Adversarial examples and robustness limits",
+     "objective": "Derive a gradient-based perturbation for a linear model and interpret a certified robustness radius."
+    },
+    {
+     "title": "Red-teaming and defending an autonomous agent",
+     "objective": "Run a scoped exercise in a sandboxed agent and convert each finding into a testable control."
+    }
+   ]
+  },
+  {
+   "title": "Quantum Computing & Cryptanalytic Threat Models",
+   "goal": "Judge quantum claims by their circuits, assumptions and dates.",
+   "lessons": [
+    {
+     "title": "Qubits, superposition and measurement",
+     "objective": "Represent one- and two-qubit states as vectors and compute measurement probabilities, including entangled pairs."
+    },
+    {
+     "title": "Quantum gates and circuits",
+     "objective": "Compose unitary gates, build a Toffoli-based adder and explain why T gates dominate fault-tolerant cost."
+    },
+    {
+     "title": "Shor's algorithm: factoring and discrete logarithms",
+     "objective": "Reduce both problems to a hidden subgroup and recover the period with the quantum Fourier transform."
+    },
+    {
+     "title": "Grover's algorithm as a rotation",
+     "objective": "Prove the square-root query count geometrically and show why the search parallelizes badly."
+    },
+    {
+     "title": "QRAM: the assumption hiding in the speedup",
+     "objective": "Identify which published attacks require quantum-accessible memory and re-cost them without it."
+    },
+    {
+     "title": "Circuit depth, error correction and physical qubits",
+     "objective": "Convert logical qubits and Toffoli counts to physical qubits and run time under a stated error rate."
+    },
+    {
+     "title": "Harvest now, decrypt later",
+     "objective": "Rank data sets by secrecy lifetime and capture likelihood to decide which key exchanges move first."
+    },
+    {
+     "title": "Reading quantum timeline estimates",
+     "objective": "Compare published resource estimates and expert surveys by assumption, and report a range in place of a date."
+    },
+    {
+     "title": "Deciding when to migrate",
+     "objective": "Apply Mosca's inequality with uncertain inputs and defend a start date to a skeptical budget holder."
+    }
+   ]
+  },
+  {
+   "title": "Mathematical Foundations of Post-Quantum Cryptography",
+   "goal": "Understand the assumptions well enough to criticize them.",
+   "lessons": [
+    {
+     "title": "Lattices and Learning With Errors",
+     "objective": "Define LWE, Ring-LWE and Module-LWE, encrypt a bit by hand and explain why small errors defeat linear algebra.",
+     "file": "lessons/m11-l01.md"
+    },
+    {
+     "title": "Error distributions, rounding and noise flooding",
+     "objective": "Bound decryption failure and use the smudging lemma to hide secret-dependent noise.",
+     "file": "lessons/m11-l02.md"
+    },
+    {
+     "title": "Hash-based signatures from Lamport to SPHINCS+",
+     "objective": "Build one-time, Merkle, XMSS and stateless signatures in sequence and reduce each to hash properties.",
+     "file": "lessons/m11-l03.md"
+    },
+    {
+     "title": "Code-based cryptography: McEliece and Niederreiter",
+     "objective": "Express decryption as syndrome decoding and compare Goppa-code keys with the quasi-cyclic HQC design.",
+     "file": "lessons/m11-l04.md"
+    },
+    {
+     "title": "Multivariate polynomial cryptography",
+     "objective": "Describe the MQ problem and oil-and-vinegar signatures, and study how the Rainbow scheme was broken.",
+     "file": "lessons/m11-l05.md"
+    },
+    {
+     "title": "Isogenies: from the SIDH break to its successors",
+     "objective": "Explain how torsion-point data enabled the 2022 attack on SIKE, and why CSIDH and SQIsign differ.",
+     "file": "lessons/m11-l06.md"
+    },
+    {
+     "title": "Reading a security reduction",
+     "objective": "Follow a game-based proof, compute its tightness loss and state what it does not guarantee.",
+     "file": "lessons/m11-l07.md"
+    }
+   ]
+  },
+  {
+   "title": "NIST PQC Standards & Implementation Engineering",
+   "goal": "Turn the standards into code that does not leak.",
+   "lessons": [
+    {
+     "title": "ML-KEM: key encapsulation from FIPS 203",
+     "objective": "Implement key generation, encapsulation and decapsulation, including implicit rejection, and check them against test vectors."
+    },
+    {
+     "title": "ML-DSA: lattice signatures from FIPS 204",
+     "objective": "Explain Fiat-Shamir with aborts and why rejection sampling keeps the secret key out of the signature."
+    },
+    {
+     "title": "SLH-DSA: stateless hash signatures from FIPS 205",
+     "objective": "Trace a signature through FORS, WOTS+ and the hypertree, and choose between the small and fast parameter sets."
+    },
+    {
+     "title": "FN-DSA: compact signatures from FALCON",
+     "objective": "Explain NTRU lattices and Gaussian sampling, and assess the floating-point risk in the still-unpublished FIPS 206."
+    },
+    {
+     "title": "Side channels and masking",
+     "objective": "Locate leakage in decapsulation, then evaluate masking and shuffling with a statistical leakage test."
+    },
+    {
+     "title": "Constant-time patterns that survive the compiler",
+     "objective": "Rewrite secret-dependent branches, divisions and lookups, and verify the resulting binary."
+    }
+   ]
+  },
+  {
+   "title": "Enterprise PQC Migration & Automated Discovery",
+   "goal": "Move an organization, not only an algorithm.",
+   "lessons": [
+    {
+     "title": "Building a cryptographic bill of materials",
+     "objective": "Record algorithms, keys, protocols and owners in a CBOM that supports a migration decision."
+    },
+    {
+     "title": "Scanning code for RSA and ECC dependencies",
+     "objective": "Combine static analysis, binary inspection and network observation, and measure what each one misses."
+    },
+    {
+     "title": "Hybrid deployments in production",
+     "objective": "Roll out hybrid key exchange with telemetry, fallbacks and tests for middleboxes that drop large messages."
+    },
+    {
+     "title": "A PQC service architecture",
+     "objective": "Centralize keys and policy behind a cryptographic service without creating a single point of failure."
+    },
+    {
+     "title": "Migration risk assessment",
+     "objective": "Score systems by exposure, data lifetime and replacement difficulty, and sequence the work."
+    },
+    {
+     "title": "Organizational readiness and governance",
+     "objective": "Assign ownership, supplier clauses and milestones aligned with the 2030 and 2035 dates in NIST IR 8547."
+    }
+   ]
+  }
+ ],
+ "reading": [
+  {
+   "track": "Start Here",
+   "sub": "Foundational classics",
+   "books": [
+    {
+     "title": "The Code Book",
+     "by": "Simon Singh",
+     "edition": "1st edition, 1999",
+     "why": "It gives you the historical logic by which each cipher was broken and replaced. You will be able to explain, without equations, why secrecy moved from hidden methods to hard mathematical problems.",
+     "pair": [
+      "1.1",
+      "1.4",
+      "2.2"
+     ],
+     "short": "The Code Book",
+     "url": "https://www.penguinrandomhouse.com/books/168002"
+    },
+    {
+     "title": "Cryptography: A Very Short Introduction",
+     "by": "Fred Piper and Sean Murphy (1st); Sean Murphy and Rachel Player (2nd)",
+     "edition": "2nd edition, 2025; 1st edition, 2002",
+     "why": "It supplies precise vocabulary for keys, algorithms and protocols in a single weekend. Choose the second edition, which is the current text, and you will be ready for the notation used in Module 2.",
+     "pair": [
+      "1.1",
+      "1.2",
+      "3.1"
+     ],
+     "short": "A Very Short Introduction",
+     "url": "https://india.oup.com/product/cryptography-9780192882233"
+    },
+    {
+     "title": "The Codebreakers",
+     "by": "David Kahn",
+     "edition": "Revised edition, 1996",
+     "why": "It provides the most complete narrative of codebreaking before public-key cryptography dominated the field. You will learn to recognize the operational mistakes that defeat sound ciphers, a pattern that still recurs.",
+     "pair": [
+      "1.3",
+      "2.1"
+     ],
+     "short": "The Codebreakers",
+     "url": "https://www.simonandschuster.com/books/The-Codebreakers/David-Kahn/9781439103555"
+    }
+   ]
+  },
+  {
+   "track": "For Developers",
+   "sub": "Applied engineering",
+   "books": [
+    {
+     "title": "Real-World Cryptography",
+     "by": "David Wong",
+     "edition": "1st edition, 2021",
+     "why": "It teaches you to choose and combine modern primitives as they are used in deployed protocols. You will be able to read a TLS or secure-messaging design and name the purpose of every component.",
+     "pair": [
+      "2.2",
+      "3.3",
+      "4.1",
+      "5.3"
+     ],
+     "short": "Real-World Cryptography",
+     "url": "https://www.manning.com/books/real-world-cryptography"
+    },
+    {
+     "title": "Serious Cryptography",
+     "by": "Jean-Philippe Aumasson",
+     "edition": "2nd edition, 2024",
+     "why": "It explains how ciphers, hashes and public-key schemes work internally and how each one fails. You will gain the judgment to reject weak constructions during a code review.",
+     "pair": [
+      "2.1",
+      "2.3",
+      "2.4",
+      "3.5",
+      "10.4"
+     ],
+     "short": "Serious Cryptography",
+     "url": "https://nostarch.com/serious-cryptography-2nd-edition"
+    },
+    {
+     "title": "Cryptography Engineering",
+     "by": "Niels Ferguson, Bruce Schneier and Tadayoshi Kohno",
+     "edition": "1st edition, 2010",
+     "why": "It trains you to treat a cryptographic system as an engineering whole, including randomness, key storage and failure handling. Its algorithm recommendations are dated, so pair its design discipline with the current NIST standards.",
+     "pair": [
+      "2.1",
+      "6.6",
+      "12.6"
+     ],
+     "short": "Cryptography Engineering",
+     "url": "https://www.schneier.com/books/cryptography-engineering",
+     "act": "Author page"
+    },
+    {
+     "title": "Bulletproof TLS and PKI",
+     "by": "Ivan Ristić",
+     "edition": "2nd edition, 2022",
+     "why": "It gives you operational command of TLS configuration, certificates and the history of attacks on both. You will be able to audit a server and justify each setting you change.",
+     "pair": [
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.5",
+      "13.3"
+     ],
+     "short": "Bulletproof TLS and PKI",
+     "url": "https://www.feistyduck.com/books/bulletproof-tls-and-pki/"
+    }
+   ]
+  },
+  {
+   "track": "Mathematical Depth",
+   "sub": "Number theory and algebra",
+   "books": [
+    {
+     "title": "An Introduction to Mathematical Cryptography",
+     "by": "Jeffrey Hoffstein, Jill Pipher and Joseph H. Silverman",
+     "edition": "2nd edition, 2014",
+     "why": "It develops discrete logarithms, factoring, elliptic curves and lattices with proofs at advanced undergraduate level. Its lattice chapters, by the inventors of NTRU, are the gentlest rigorous route into Module 11.",
+     "pair": [
+      "3.2",
+      "3.4",
+      "3.5",
+      "11.1"
+     ],
+     "short": "Mathematical Cryptography",
+     "url": "https://www.math.brown.edu/johsilve/MathCryptoHome.html",
+     "act": "Author page"
+    },
+    {
+     "title": "Mathematics of Public Key Cryptography",
+     "by": "Steven D. Galbraith",
+     "edition": "1st edition, 2012",
+     "why": "It gives graduate-level command of the algorithms and proofs behind curve, lattice and isogeny computations. You will be able to read research papers on the discrete logarithm problem and lattice reduction directly.",
+     "pair": [
+      "3.2",
+      "3.4",
+      "11.1",
+      "11.6",
+      "11.7"
+     ],
+     "short": "Public Key Cryptography",
+     "url": "https://math.auckland.ac.nz/~sgal018/crypto-book/crypto-book.html",
+     "act": "Author page"
+    },
+    {
+     "title": "A Course in Number Theory and Cryptography",
+     "by": "Neal Koblitz",
+     "edition": "2nd edition, 1994",
+     "why": "It connects elementary number theory to cryptographic complexity through short, demanding exercises. You will master the arithmetic of finite fields and elliptic curves that later attacks take for granted.",
+     "pair": [
+      "3.2",
+      "3.4",
+      "3.5",
+      "10.3"
+     ],
+     "short": "Number Theory",
+     "url": "https://link.springer.com/book/9780387942933"
+    }
+   ]
+  },
+  {
+   "track": "PQC Specialist",
+   "sub": "Post-quantum cryptography",
+   "books": [
+    {
+     "title": "Post-Quantum Cryptography",
+     "by": "Daniel J. Bernstein, Johannes Buchmann and Erik Dahmen (editors)",
+     "edition": "1st edition, 2009",
+     "why": "It surveys the hash, code, lattice and multivariate families in chapters by their leading researchers. You will understand the design reasons that preceded the NIST process, although its parameters are out of date.",
+     "pair": [
+      "11.1",
+      "11.3",
+      "11.4",
+      "11.5"
+     ],
+     "short": "Post-Quantum Cryptography",
+     "url": "https://link.springer.com/10.1007/978-3-540-88702-7"
+    },
+    {
+     "title": "A Decade of Lattice Cryptography",
+     "by": "Chris Peikert",
+     "edition": "Survey monograph, 2016",
+     "why": "It gives you the definitions, worst-case reductions and core constructions of SIS and LWE in one notation. You will be able to state precisely what a lattice security proof assumes and delivers.",
+     "pair": [
+      "11.1",
+      "11.2",
+      "11.7",
+      "12.1"
+     ],
+     "short": "A Decade of Lattices",
+     "url": "https://eprint.iacr.org/2015/939.pdf",
+     "act": "Read the PDF"
+    },
+    {
+     "title": "Quantum Computation and Quantum Information",
+     "by": "Michael A. Nielsen and Isaac L. Chuang",
+     "edition": "10th anniversary edition, 2010",
+     "why": "It is the standard reference for circuits, the quantum Fourier transform, search and error correction. You will be able to derive Shor's and Grover's algorithms from the postulates of quantum mechanics.",
+     "pair": [
+      "10.1",
+      "10.2",
+      "10.3",
+      "10.4",
+      "10.6"
+     ],
+     "short": "Quantum Computation",
+     "url": "https://www.cambridge.org/9781107002173"
+    },
+    {
+     "title": "Introduction to Quantum Computing",
+     "by": "Ray LaPierre",
+     "edition": "2nd edition, 2026; 1st edition, 2021",
+     "why": "It builds the main algorithms and the physics of real devices from undergraduate mathematics. You will gain enough hardware insight to question a headline that quotes only a qubit count.",
+     "pair": [
+      "10.1",
+      "10.2",
+      "10.3",
+      "10.8"
+     ],
+     "short": "Intro to Quantum",
+     "url": "https://link.springer.com/978-3-031-90730-2"
+    },
+    {
+     "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+     "by": "NIST",
+     "edition": "Reference specification, final, August 2024",
+     "why": "It defines ML-KEM completely, with pseudocode, parameters and mandatory input checks. You will master the difference between an academic scheme and a conforming implementation.",
+     "pair": [
+      "4.4",
+      "11.1",
+      "12.1"
+     ],
+     "short": "FIPS 203",
+     "url": "https://csrc.nist.gov/pubs/fips/203/final",
+     "act": "Read the standard"
+    },
+    {
+     "title": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+     "by": "NIST",
+     "edition": "Reference specification, final, August 2024",
+     "why": "It defines ML-DSA, including hedged signing and context strings. You will be able to select a parameter set and explain every byte of a signature.",
+     "pair": [
+      "5.5",
+      "12.2",
+      "12.5"
+     ],
+     "short": "FIPS 204",
+     "url": "https://csrc.nist.gov/pubs/fips/204/final",
+     "act": "Read the standard"
+    },
+    {
+     "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+     "by": "NIST",
+     "edition": "Reference specification, final, August 2024",
+     "why": "It defines SLH-DSA, whose security rests only on properties of hash functions. You will be able to weigh its large signatures against its conservative assumption.",
+     "pair": [
+      "1.4",
+      "11.3",
+      "12.3"
+     ],
+     "short": "FIPS 205",
+     "url": "https://csrc.nist.gov/pubs/fips/205/final",
+     "act": "Read the standard"
+    },
+    {
+     "title": "FIPS 206: FN-DSA (derived from FALCON)",
+     "by": "NIST",
+     "edition": "Reference specification, in development; no public draft as of December 2026",
+     "why": "It will define compact NTRU-lattice signatures for settings where ML-DSA is too large. Until a draft appears, study the round 3 FALCON specification and treat all code as experimental.",
+     "pair": [
+      "12.4"
+     ],
+     "short": "FIPS 206",
+     "url": "https://csrc.nist.gov/projects/post-quantum-cryptography/pqc-standards",
+     "act": "NIST status page"
+    }
+   ]
+  },
+  {
+   "track": "AI & Systems Security",
+   "sub": "Systems, attacks and machine learning",
+   "books": [
+    {
+     "title": "Security Engineering",
+     "by": "Ross Anderson",
+     "edition": "3rd edition, 2020",
+     "why": "It teaches you to analyze whole systems, including incentives, usability and physical protection. You will learn to predict failures that no cryptographic proof covers.",
+     "pair": [
+      "1.3",
+      "7.4",
+      "8.1",
+      "8.7"
+     ],
+     "short": "Security Engineering",
+     "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+     "act": "Author page"
+    },
+    {
+     "title": "The Tangled Web",
+     "by": "Michal Zalewski",
+     "edition": "1st edition, 2011",
+     "why": "It explains the browser security model through the historical accidents that shaped it. You will understand origin isolation well enough to see what HTTPS leaves unprotected.",
+     "pair": [
+      "4.7",
+      "5.1",
+      "5.3"
+     ],
+     "short": "The Tangled Web",
+     "url": "https://www.nostarch.com/tangledweb"
+    },
+    {
+     "title": "Hacking: The Art of Exploitation",
+     "by": "Jon Erickson",
+     "edition": "2nd edition, 2008",
+     "why": "It shows how memory corruption turns a programming error into control of a process. You will be able to explain why memory safety matters even when the cryptography is correct.",
+     "pair": [
+      "6.4",
+      "12.6"
+     ],
+     "short": "Art of Exploitation",
+     "url": "https://www.nostarch.com/hacking2.htm"
+    },
+    {
+     "title": "Adversarial Machine Learning: A Taxonomy (NIST AI 100-2)",
+     "by": "NIST",
+     "edition": "Report, 2025 edition",
+     "why": "It standardizes the terms for evasion, poisoning, privacy and misuse attacks. You will be able to write an AI threat model that other teams interpret the same way.",
+     "pair": [
+      "1.3",
+      "9.2",
+      "9.6"
+     ],
+     "short": "NIST AI 100-2",
+     "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+     "act": "Read the report"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications",
+     "by": "OWASP GenAI Security Project",
+     "edition": "2026 edition",
+     "why": "It ranks the common failures of deployed language-model systems, with prompt injection first. You will be able to turn each entry into a review question for your own agent.",
+     "pair": [
+      "1.3",
+      "9.1",
+      "9.2",
+      "9.7"
+     ],
+     "short": "OWASP LLM Top 10",
+     "url": "https://genai.owasp.org/2026/08/03/owasp-genai-llm-top-10-2026",
+     "act": "Read the list"
+    },
+    {
+     "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+     "by": "Kai Greshake and co-authors",
+     "edition": "Paper, 2023",
+     "why": "It established indirect prompt injection as an attack on applications, not only on models. You will learn to treat every retrieved document as potentially hostile input.",
+     "pair": [
+      "1.3",
+      "9.1"
+     ],
+     "short": "Prompt Injection",
+     "url": "https://arxiv.org/abs/2302.12173",
+     "act": "Read the paper"
+    },
+    {
+     "title": "Stealing Machine Learning Models via Prediction APIs",
+     "by": "Florian Tramèr and co-authors",
+     "edition": "Paper, USENIX Security 2016",
+     "why": "It shows that ordinary query access can reconstruct simple models with few requests. You will be able to reason about extraction as equation solving, which makes its limits clear.",
+     "pair": [
+      "9.5"
+     ],
+     "short": "Stealing Models",
+     "url": "https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/tramer",
+     "act": "Read the paper"
+    },
+    {
+     "title": "Explaining and Harnessing Adversarial Examples",
+     "by": "Ian Goodfellow, Jonathon Shlens and Christian Szegedy",
+     "edition": "Paper, ICLR 2015",
+     "why": "It explains adversarial examples through the linear behavior of models in high dimension. You will be able to derive the fast gradient sign method in a few lines.",
+     "pair": [
+      "9.6"
+     ],
+     "short": "Adversarial Examples",
+     "url": "https://arxiv.org/abs/1412.6572",
+     "act": "Read the paper"
+    }
+   ]
+  }
+ ],
+ "first": [
+  [
+   "The Code Book",
+   "For the story"
+  ],
+  [
+   "Real-World Cryptography",
+   "For building systems"
+  ],
+  [
+   "Mathematical Cryptography",
+   "For the mathematics"
+  ]
+ ],
+ "paths": [
+  {
+   "goal": "New to cryptography",
+   "why": "Ideas first, machinery later. Read beside Modules 1 to 4.",
+   "order": [
+    "The Code Book",
+    "Cryptography: A Very Short Introduction",
+    "Real-World Cryptography"
+   ]
+  },
+  {
+   "goal": "Building or running systems",
+   "why": "Correct use first, then the ways systems fail. Read beside Modules 4 to 9 and 13.",
+   "order": [
+    "Real-World Cryptography",
+    "Bulletproof TLS and PKI",
+    "Security Engineering",
+    "FIPS 203 and FIPS 204, as references"
+   ]
+  },
+  {
+   "goal": "Coming from pure mathematics",
+   "why": "Algebra you already know becomes a source of hard problems. Read beside Modules 3, 11 and 12.",
+   "order": [
+    "An Introduction to Mathematical Cryptography",
+    "A Decade of Lattice Cryptography",
+    "Mathematics of Public Key Cryptography",
+    "FIPS 203, then FIPS 204"
+   ]
+  }
+ ]
+}
